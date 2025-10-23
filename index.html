@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel Budget Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="sync.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="app">
+    <button class="menu-toggle" aria-label="Toggle Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="logo">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <g class="plane">
+                <!-- Main body -->
+                <path d="M3 12l2-1 12-3 2 .5v2L7 13l-4 1v-2z" stroke="currentColor" fill="currentColor"/>
+                <!-- Wing -->
+                <path d="M9 10.5l8-2v1l-8 2z" stroke="currentColor" fill="currentColor"/>
+                <!-- Tail -->
+                <path d="M17 10.5l2-0.5v1l-2 0.5z" stroke="currentColor" fill="currentColor"/>
+              </g>
+              <path class="waves" d="M19 14c.5-.5.5-1.2 0-1.7m1.4 3c1.1-1.1 1.1-2.8 0-3.9m1.3 5.3c1.7-1.7 1.7-4.4 0-6.1" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="app-name">South East Asia</div>
+            <div class="app-sub">Travel Budget Tracker</div>
+          </div>
+        </div>
+        <button class="close-menu" aria-label="Close Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="nav">
+        <a class="nav-item" data-country="thailand" href="#thailand">
+          <span class="country-flag">🇹🇭</span>
+          <span class="country-name">Thailand</span>
+        </a>
+        <a class="nav-item" data-country="laos" href="#laos">
+          <span class="country-flag">🇱🇦</span>
+          <span class="country-name">Laos</span>
+        </a>
+        <a class="nav-item" data-country="vietnam" href="#vietnam">
+          <span class="country-flag">🇻🇳</span>
+          <span class="country-name">Vietnam</span>
+        </a>
+        <a class="nav-item" data-country="cambodia" href="#cambodia">
+          <span class="country-flag">🇰🇭</span>
+          <span class="country-name">Cambodia</span>
+        </a>
+        <a class="nav-item" data-country="malaysia" href="#malaysia">
+          <span class="country-flag">🇲🇾</span>
+          <span class="country-name">Malaysia</span>
+        </a>
+        <a class="nav-item" data-country="philippines" href="#philippines">
+          <span class="country-flag">🇵🇭</span>
+          <span class="country-name">Philippines</span>
+        </a>
+        <a class="nav-item" data-country="indonesia" href="#indonesia">
+          <span class="country-flag">🇮🇩</span>
+          <span class="country-name">Indonesia</span>
+        </a>
+      </nav>
+      <div class="side-footer">Local, private — saved in this browser</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="main-title">
+          <h2>Travel Expenses</h2>
+          <span class="subtitle">Daily Budget Tracker</span>
+        </div>
+        <div class="top-actions">
+          <button id="exportTravel" class="action-button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Export Data</span>
+          </button>
+          <input id="importTravelFile" type="file" accept="application/json" />
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1 id="countryName">Select a Country</h1>
+        <div class="country-budget">
+          <div class="budget-stats">
+            <div class="stat-item">
+              <span class="stat-label">Overall Budget:</span>
+              <span id="overallBudget" class="stat-value editable">£0.00</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Daily Average Target:</span>
+              <span id="dailyTarget" class="stat-value">£0.00</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Remaining Budget:</span>
+              <div class="stat-value-with-indicator">
+                <span id="remainingBudget" class="stat-value">£0.00</span>
+                <span id="budgetStatusIndicator" class="status-indicator"></span>
+              </div>
+            </div>
+          </div>
+          <div class="plan-days">
+            <div class="stat-item">
+              <span class="stat-label">Planned Days:</span>
+              <span id="plannedDays" class="stat-value editable">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-area">
+        <div class="form-panel">
+          <div class="form-row">
+            <label>Category</label>
+            <select id="expenseCategory">
+              <option value="accommodation">Accommodation</option>
+              <option value="food">Food & Drinks</option>
+              <option value="transport">Transport</option>
+              <option value="activities">Activities & Sightseeing</option>
+              <option value="shopping">Shopping</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Date</label>
+            <input id="tDate" type="date" />
+          </div>
+          <div class="form-row">
+            <label>Amount</label>
+            <div class="amount-inputs">
+              <div class="amount-input">
+                <span class="currency">£</span>
+                <input id="tAmount" type="number" step="0.01" placeholder="0.00" />
+              </div>
+              <div class="amount-input local">
+                <span class="currency local-symbol"></span>
+                <input id="tAmountLocal" type="number" step="1" placeholder="0" />
+              </div>
+            </div>
+            <div class="exchange-rate"></div>
+          </div>
+          <div class="form-row full">
+            <label>Description</label>
+            <input id="tDesc" type="text" placeholder="Taxi, coffee, museum..." />
+          </div>
+          <div class="form-row full actions-row">
+            <button id="tAdd" class="primary">Add Expense</button>
+          </div>
+          
+        </div>
+
+        <div class="lists-panel">
+          <div class="list-card">
+            <h3>Daily Expenses Summary</h3>
+            <div id="dailySummaries"></div>
+          </div>
+          
+          <div class="list-card analytics-card">
+            <h3>Budget Analytics</h3>
+            <div class="analytics-grid">
+              <div class="analytics-item">
+                <span class="analytics-label">Trip Progress</span>
+                <span id="tripProgress" class="analytics-value"></span>
+              </div>
+              <div class="analytics-item">
+                <span class="analytics-label">Days Under Budget</span>
+                <span id="daysUnderBudget" class="analytics-value"></span>
+              </div>
+              <div class="analytics-item">
+                <span class="analytics-label">Savings from Budget</span>
+                <span id="budgetSavings" class="analytics-value"></span>
+              </div>
+              <div class="analytics-item">
+                <span class="analytics-label">Projected End Balance</span>
+                <span id="projectedBalance" class="analytics-value"></span>
+              </div>
+            </div>
+            <div id="budgetAdvice" class="budget-advice"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">Travel data saved locally</footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="travel.js"></script>
+</body>
+</html>

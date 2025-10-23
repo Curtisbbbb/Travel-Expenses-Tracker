@@ -1,0 +1,152 @@
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--surface);
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px;
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+
+.close-menu {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+/* Mobile Overlay */
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 900;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+  .app {
+    grid-template-columns: 240px 1fr;
+  }
+  
+  .form-panel {
+    padding: 24px;
+  }
+  
+  .main {
+    padding: 24px;
+  }
+}
+
+@media screen and (max-width: 428px) {
+  /* iPhone Pro Max width */
+  .app {
+    grid-template-columns: 1fr;
+  }
+  
+  .menu-toggle {
+    display: block;
+  }
+  
+  .close-menu {
+    display: block;
+  }
+  
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 320px;
+    z-index: 1000;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .sidebar.active {
+    left: 0;
+  }
+  
+  .mobile-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+  
+  .main {
+    padding: 16px;
+    padding-top: 72px;
+  }
+  
+  .topbar {
+    padding: 16px;
+    margin: 0 -16px;
+    border-radius: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  }
+  
+  .form-panel {
+    padding: 20px;
+  }
+  
+  .list-card {
+    padding: 16px;
+  }
+  
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .budget-stats {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .form-row {
+    flex-direction: column;
+  }
+  
+  .amount-inputs {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .actions-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  button {
+    width: 100%;
+  }
+  
+  .day-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
